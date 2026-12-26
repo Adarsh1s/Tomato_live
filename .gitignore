@@ -12,3 +12,4 @@ build/
 scripts/push_schedule.ps1
 scripts/.push_step
 scripts/.push_schedule.log
+STUDY_GUIDE.md
