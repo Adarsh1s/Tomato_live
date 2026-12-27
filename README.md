@@ -57,6 +57,27 @@ pytest -v
 python scripts/simulate.py --url http://localhost:8000 --riders 100 --orders 200
 ```
 
+## Feature Status
+- **M1 Auth & Roles:** Implemented (`customer`, `restaurant`, `rider`, `admin` via JWT; unified error shape; `/docs`)
+- **M2 State Machine & Idempotency:** Implemented (`Idempotency-Key` with `400`/`422`/concurrent `FOR UPDATE`; `409`/`403` transition guards)
+- **M3 Rider Locations:** Implemented (Redis `GEOADD` + `ZADD` + `PUBLISH` pipeline; 60s offline sweep)
+- **M4 Dispatch & Concurrency:** Implemented (Redis Streams worker + 1s sweeper; `FOR UPDATE SKIP LOCKED`, partial unique index, `CHECK (load <= capacity)`)
+- **M5 Live Tracking & ETA:** Implemented (SSE + Redis Pub/Sub + 15s heartbeat + stage-aware ETA)
+- **M6 Payment Webhook:** Implemented (raw-body HMAC-SHA256, 300s replay window, `webhook_events` deduplication)
+- **M7 AI Support & Ops Delays:** Implemented (tool calling + DB-grounded `status`/`eta` + `/api/ops/delays`)
+- **G1 & G2:** Implemented (race test suite in `tests/test_integration_race.py` + `scripts/simulate.py`)
+- **Bonus:** Redis rate limiting on `/api/auth/login` and `/api/support/ask` (`429` on abuse)
+
+## Test Logins & Eval Actors
+- **Admin (seeded on startup):** `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `.env` (default `admin@tomato.live` / `adminpass`)
+- **Customers / Restaurants / Riders:** Register via `POST /api/auth/register` or seed bulk actors via `POST /api/eval/actors` (when `ENABLE_EVAL=true`).
+
+## Architecture
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the system diagram, PostgreSQL data model, and design trade-offs.
+
+## AI Usage Log
+- AI coding assistance was used to scaffold FastAPI routers, SQLAlchemy async models, Alembic migrations, test cases, and documentation. All concurrency locks, database constraints, API contracts, and integration/race tests were reviewed and verified against live PostgreSQL and Redis instances.
+
 ## Walkthrough Answers
 
 1. **How do you prevent double assignment?**
