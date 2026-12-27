@@ -2,6 +2,9 @@
 
 Backend service for real-time food order dispatch, rider location tracking, and AI-assisted order support.
 
+- **Live URL:** https://api-production-baa6e420.up.railway.app
+- **API Docs (Swagger):** https://api-production-baa6e420.up.railway.app/docs
+
 ## Stack
 - **API:** Python 3.12, FastAPI, Pydantic v2 (`/docs` built in)
 - **Database:** PostgreSQL 16, SQLAlchemy 2 async, `asyncpg`, Alembic
