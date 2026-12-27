@@ -52,6 +52,16 @@ app.include_router(ops_router)
 app.include_router(eval_router)
 
 
+@app.get("/")
+async def root() -> dict[str, str]:
+    return {
+        "service": "Tomato Live",
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
 @app.get("/health")
 async def health() -> dict[str, str]:
     return {"status": "ok"}
